@@ -2,6 +2,7 @@ import Sidebar from './components/Sidebar'
 import ChatWindow from './components/ChatWindow'
 import { useState ,useEffect} from 'react'
 import './App.css'
+import { API_BASE_URL } from "./config";
 
 function App() {
   type Message = {
@@ -33,7 +34,7 @@ useEffect(() => {
     if (selectedFiles.length > 0){
       await uploadDocuments()
     }
-    //await askQuestion()
+    await askQuestion()
     
   }
   return (
@@ -78,7 +79,7 @@ useEffect(() => {
       formData.append("files", file);
     });
     try {
-      const response = await fetch(`http://127.0.0.1:8001/chats/3c3d4157-fada-4352-9901-8a8f66b0dad2/documents`, {
+      const response = await fetch(`${API_BASE_URL}/chats/${chatId}/documents`, {
         method: 'POST',
         body: formData,
       })
@@ -101,7 +102,7 @@ useEffect(() => {
   async function askQuestion()
   {
     try {
-      const response = await fetch(`http://127.0.0.1:8001/chats/${chatId}/ask`, {
+      const response = await fetch(`${API_BASE_URL}/chats/${chatId}/ask`, {
         method: 'POST',
         headers: {
       'Content-Type': 'application/json',
