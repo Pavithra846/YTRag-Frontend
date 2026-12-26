@@ -4,7 +4,7 @@ export interface AskRequest {
 }
 
 export interface CreateChatResponse {
-  chat_id?: string | number;
+  chat_id?: string;
 }
 
 export interface UploadDocumentsResponse {

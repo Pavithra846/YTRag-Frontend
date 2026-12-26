@@ -11,15 +11,32 @@ type ChatWindowProps = {
   selectedFiles: File[]
   onFilesChange: (files: File[]) => void
   onSend: () => void
+  isAsking : boolean
+  isUploading:boolean
+  welcomeMessage: string
+  onMenuClick:()=> void
 }
-function ChatWindow({  question,  messages,  onQuestionChange, selectedFiles, onFilesChange, onSend}: ChatWindowProps) {
+function ChatWindow({  question,  messages,  onQuestionChange, selectedFiles, isAsking, isUploading, welcomeMessage, onFilesChange, onSend, onMenuClick}: ChatWindowProps) {
 
   return (
     <main className="chat-area">
+      <button
+        className="mobile-menu-btn"
+        onClick={onMenuClick}
+        type="button"
+        aria-label="Open sidebar"
+      >
+        <span />
+        <span />
+        <span />
+      </button>
       {messages.length === 0 && (
       <div className="welcome">
-        <h1>Welcome to YTRag</h1>
-        <p>Upload your PDF and start asking questions.</p>
+        <h1>{welcomeMessage}</h1>
+        <p>
+          Ask questions, summarize topics, and understand
+          your uploaded PDF documents.
+        </p>
       </div>
       )}
 
@@ -30,7 +47,17 @@ function ChatWindow({  question,  messages,  onQuestionChange, selectedFiles, on
           </div>
           
         ))}
-       
+       {isAsking && (
+            <div className="message assistant loading-message">
+              Thinking...
+            </div>
+        )}
+        {isUploading && (
+        <div className="upload-status">
+          <span className="spinner"></span>
+          Uploading your PDF...
+        </div>
+)}
       </div>
       <div className="selected-files">
               {selectedFiles.map((file, index) => (
@@ -55,6 +82,7 @@ function ChatWindow({  question,  messages,  onQuestionChange, selectedFiles, on
                 }}
                 placeholder="Ask something about your documents..."
             />
+            <label className="upload-icon-wrapper" title="">
             <input
               type="file"
               accept=".pdf,application/pdf"
@@ -67,9 +95,12 @@ function ChatWindow({  question,  messages,  onQuestionChange, selectedFiles, on
                 e.target.value = ''
               }}
             />
-            <label htmlFor="pdf-upload" className="upload-button">
-              <span>📎</span>
+              <label htmlFor="pdf-upload" className="upload-button">
+                <span className="upload-icon">📎</span>
+                <span className="upload-tooltip">Upload files</span>
+              </label>
             </label>
+            
 
             <button type="button" onClick={onSend}>Send</button>
           </div>
